@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SACCER Matriculation School</title>
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/meanmenu.min.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Color Switcher Mockup -->
+    <link href="assets/css/color-switcher-design.css" rel="stylesheet">
+
+    <!-- Color Themes -->
+    <link id="theme-color-file" href="assets/css/color-themes/default-color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Body Lines -->
+        <!--  -->
+        <div id="main-header-placeholder"></div>
+
+        <div class="main-content-wrapper">
+
+            <section class="page-title"
+                style="background-image:url(assets/images/background/3.jpg); padding: 130px 0px;">
+                <div class="auto-container">
+                    <h1>About us</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="index.html">Home</a></li>
+                        <li>about us</li>
+                    </ul>
+                </div>
+            </section>
+
+            <style>
+                /* Sticky fix */
+                .about-school-unique .auto-container {
+                    overflow: visible;
+                }
+
+                /* Side Box Hover Effect */
+                .about-side-box {
+                    transition: all 0.5s ease;
+                    overflow: hidden;
+                    position: relative;
+                    z-index: 1;
+                }
+
+                .about-side-box:before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(255, 255, 255, 0.1);
+                    transition: all 0.5s ease;
+                    z-index: -1;
+                }
+
+                .about-side-box:hover:before {
+                    left: 0;
+                }
+
+                .about-side-box:hover {
+                    transform: translateY(-5px) scale(1.01);
+                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+                }
+
+                /* Performance */
+                .about-side-box,
+                .floating-image-box img {
+                    will-change: transform;
+                }
+
+                /* Icon Styles */
+                .title-icon {
+                    font-size: 24px;
+                    margin-right: 15px;
+                    vertical-align: middle;
+                }
+
+                .content-block h3,
+                .content-block h4 {
+                    display: flex;
+                    align-items: center;
+                }
+
+                /* Floating Image */
+                .floating-image-box {
+                    position: relative;
+                    margin-top: 40px;
+                    text-align: center;
+                }
+
+                .floating-image-box img {
+                    border-radius: 15px;
+                    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+                    transition: all 0.3s ease;
+                }
+
+                .floating-image-box img:hover {
+                    transform: scale(1.03) rotate(1deg);
+                }
+
+                /* Goals Grid Fix */
+                .goals-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                    gap: 15px;
+                }
+
+                /* Goal Item */
+                .goal-item {
+                    display: flex;
+                    align-items: center;
+                    position: relative;
+                    z-index: 1;
+                }
+
+                .goal-item i {
+                    font-size: 20px;
+                    margin-right: 15px;
+                    color: #86A843;
+                    transition: all 0.4s ease;
+                }
+
+                .goal-item:hover i {
+                    color: #fff;
+                    transform: rotate(360deg) scale(1.2);
+                }
+
+                /* Mobile Fix */
+                @media (max-width: 768px) {
+                    .about-side-box {
+                        position: relative !important;
+                        top: 0 !important;
+                        margin-bottom: 30px;
+                    }
+
+                    .floating-image-box {
+                        margin-top: 20px;
+                    }
+                }
+            </style>
+
+
+            <section class="about-school-unique">
+                <div class="auto-container">
+                    <div class="row clearfix">
+
+                        <div class="col-lg-4 col-md-12 col-sm-12">
+                            <div class="about-side-box wow fadeInLeft sticky-top" style="top: 120px;">
+                                <div class="exp-badge">
+                                    <span class="year">2003</span>
+                                    <span class="txt">Since</span>
+                                </div>
+                                <h2 class="side-title">SACCER <br><span>School</span></h2>
+                                <div class="color-bars">
+                                    <span class="bar-1"></span>
+                                    <span class="bar-2"></span>
+                                    <span class="bar-3"></span>
+                                </div>
+                            </div>
+
+                            <div class="floating-image-box wow zoomIn" data-wow-delay="300ms">
+                                <img src="assets/images/building.avif" alt="School Activities">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8 col-md-12 col-sm-12">
+                            <div class="about-full-text">
+
+                                <div class="content-block wow fadeInUp">
+                                    <h3 style="color: #6EAC3A;">
+                                        <i class="fas fa-school title-icon"></i>
+                                        About the School
+                                    </h3>
+                                    <p>Established in 2003, the school was founded with a strong vision to provide
+                                        meaningful and value-based education that goes beyond academic achievement.
+                                        Since its inception, the institution has been committed to nurturing young minds
+                                        by creating an environment that encourages curiosity, creativity, character
+                                        development, and lifelong learning. The school believes that education is not
+                                        merely about scoring marks or securing ranks, but about shaping individuals who
+                                        are confident, responsible, and compassionate members of society.</p>
+                                </div>
+
+                                <div class="content-block philosophy wow fadeInUp" data-wow-delay="200ms">
+                                    <h4 style="color: #E80000;">
+                                        <i class="fas fa-lightbulb title-icon"></i>
+                                        Our Philosophy
+                                    </h4>
+                                    <p>The educational philosophy of the school is deeply rooted in the idea that
+                                        education is “not only to know, but to be.” This approach focuses on the
+                                        holistic development of every student by helping them discover their unique
+                                        talents, abilities, and strengths. Students are encouraged to explore their
+                                        interests, develop self-awareness, and cultivate a healthy curiosity that leads
+                                        to self-actualization. Academic excellence is valued and promoted, but it is
+                                        seen as a means to achieve a larger goal — the development of well-rounded
+                                        individuals who can contribute positively to society.</p>
+                                </div>
+
+                                <div class="content-block wow fadeInUp">
+                                    <p>In today’s rapidly changing and sometimes turbulent world, where intolerance,
+                                        indifference, and conflict can often threaten harmony, the school takes on the
+                                        responsibility of preparing students to become mindful and responsible citizens.
+                                        The institution emphasizes values such as respect for life, appreciation of
+                                        diversity, human dignity, and social responsibility.</p>
+                                    <p>Special emphasis is placed on the overall personality development of students.
+                                        The school promotes a multicultural and inclusive environment where different
+                                        cultures, traditions, and perspectives are respected and celebrated.</p>
+                                    <p>Both curricular and co-curricular programs are carefully designed through
+                                        thoughtful planning and research to enrich the learning experience.</p>
+                                </div>
+
+                                <div class="goals-grid">
+                                    <div class="goal-item wow zoomIn"><i class="fas fa-child"></i> Cherish childhood and
+                                        youth</div>
+                                    <div class="goal-item wow zoomIn"><i class="fas fa-star"></i> Discover unique
+                                        talents</div>
+                                    <div class="goal-item wow zoomIn"><i class="fas fa-brain"></i> Independent thinking
+                                    </div>
+                                    <div class="goal-item wow zoomIn"><i class="fas fa-dove"></i> Promote peace &
+                                        reconciliation</div>
+                                    <div class="goal-item wow zoomIn"><i class="fas fa-users"></i> Uphold values of
+                                        diversity</div>
+                                    <div class="goal-item wow zoomIn"><i class="fas fa-book-reader"></i> Life-long
+                                        learning</div>
+                                </div>
+
+                                <div class="content-block wow fadeInUp" style="margin-top: 30px;">
+                                    <p>Over the years, the school has continued to grow as a vibrant center of learning
+                                        where students are encouraged to dream, discover, and develop their full
+                                        potential.</p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <!-- End PageWrapper -->
+
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/parallax.min.js"></script>
+    <script src="assets/js/tilt.jquery.min.js"></script>
+    <script src="assets/js/jquery.paroller.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/backtotop.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/parallax-scroll.js"></script>
+
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/validate.js"></script>
+    <script src="assets/js/typeit.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/nav-tool.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/element-in-view.js"></script>
+    <script src="assets/js/color-settings.js"></script>
+    <script src="assets/js/script.js"></script>
+  
+</body>
+
+</html>

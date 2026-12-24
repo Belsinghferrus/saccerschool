@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SACCER Matriculation School</title>
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/meanmenu.min.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Color Switcher Mockup -->
+    <link href="assets/css/color-switcher-design.css" rel="stylesheet">
+
+    <!-- Color Themes -->
+    <link id="theme-color-file" href="assets/css/color-themes/default-color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Body Lines -->
+        <!--  -->
+        <div id="main-header-placeholder"></div>
+
+        <div class="main-content-wrapper">
+            <section class="page-title"
+                style="background-image:url(assets/images/background/3.jpg); padding: 130px 0px;">
+                <div class="auto-container">
+                    <h1>Academics</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="index.html">Home</a></li>
+                        <li>Academics</li>
+                    </ul>
+                </div>
+            </section>
+
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    .aca-section {
+        --primary: #6EAC3A;
+        --primary-dark: #2D5A27;
+        --bg-subtle: #f8fafc;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        padding: 100px 20px;
+        background-color: var(--bg-subtle);
+    }
+
+    .aca-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 32px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* --- THE PRO CARD --- */
+    .aca-item {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 40px;
+        position: relative;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Professional Hover State */
+    .aca-item:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px -10px rgba(45, 90, 39, 0.08), 0 10px 20px -5px rgba(0, 0, 0, 0.02);
+        border-color: rgba(110, 172, 58, 0.3);
+    }
+
+    /* Icon Container - High End Glassmorphism */
+    .aca-icon-wrap {
+        width: 56px;
+        height: 56px;
+        background: #f1f5f9;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        transition: all 0.4s ease;
+        position: relative;
+    }
+
+    .aca-icon-wrap i {
+        color: var(--primary);
+        font-size: 1.4rem;
+        transition: all 0.4s ease;
+    }
+
+    /* Hover Icon Glow */
+    .aca-item:hover .aca-icon-wrap {
+        background: var(--primary);
+        transform: scale(1.1);
+    }
+
+    .aca-item:hover .aca-icon-wrap i {
+        color: #ffffff;
+        transform: rotate(-10deg);
+    }
+
+    /* Typography Hierarchy */
+    .aca-item h3 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin: 0 0 16px 0;
+        letter-spacing: -0.02em;
+    }
+
+    .aca-item p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    /* Bullet List Style */
+    .aca-list {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0 0;
+    }
+
+    .aca-list li {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        padding: 6px 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .aca-list li::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background-color: var(--primary);
+        border-radius: 50%;
+        margin-right: 12px;
+        display: inline-block;
+    }
+
+    /* Subtle Border Bottom Accent */
+    .aca-item::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 40px;
+        right: 40px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 3px 3px 0 0;
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .aca-item:hover::after {
+        transform: scaleX(1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .aca-grid { grid-template-columns: 1fr; }
+        .aca-item { padding: 32px; }
+    }
+</style>
+
+<section class="aca-section">
+    <div class="aca-grid">
+
+        <div class="aca-item">
+            <div class="aca-icon-wrap"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Curriculum</h3>
+            <p>The school offers a comprehensive academic program aligned with the prescribed syllabus and academic standards. The curriculum emphasizes conceptual understanding and practical application.</p>
+        </div>
+
+        <div class="aca-item">
+            <div class="aca-icon-wrap"><i class="fa-solid fa-stairs"></i></div>
+            <h3>Academic Levels</h3>
+            <p>SACCER provides education from Primary to Secondary level (Classes I – X) in English medium, ensuring a consistent and progressive learning experience for every student.</p>
+        </div>
+
+        <div class="aca-item">
+            <div class="aca-icon-wrap"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Teaching Methodology</h3>
+            <ul class="aca-list">
+                <li>Interactive classroom sessions</li>
+                <li>Activity-based learning</li>
+                <li>Concept-oriented teaching</li>
+                <li>Smart classroom technology</li>
+            </ul>
+        </div>
+
+        <div class="aca-item">
+            <div class="aca-icon-wrap"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3>Assessment</h3>
+            <p>Structured evaluation system including unit tests, term examinations, and continuous assessment of assignments, projects, and classroom participation.</p>
+        </div>
+
+        <div class="aca-item">
+            <div class="aca-icon-wrap"><i class="fa-solid fa-user-graduate"></i></div>
+            <h3>Academic Support</h3>
+            <ul class="aca-list">
+                <li>Remedial classes for additional support</li>
+                <li>Board examination guidance</li>
+                <li>Academic competition coaching</li>
+            </ul>
+        </div>
+
+        <div class="aca-item">
+            <div class="aca-icon-wrap"><i class="fa-solid fa-leaf"></i></div>
+            <h3>Holistic Learning</h3>
+            <p>We nurture both knowledge and character, developing values, leadership skills, and social responsibility to prepare students for future challenges.</p>
+        </div>
+
+    </div>
+</section>
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <!-- End PageWrapper -->
+
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/parallax.min.js"></script>
+    <script src="assets/js/tilt.jquery.min.js"></script>
+    <script src="assets/js/jquery.paroller.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/backtotop.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/parallax-scroll.js"></script>
+
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/validate.js"></script>
+    <script src="assets/js/typeit.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/nav-tool.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/element-in-view.js"></script>
+    <script src="assets/js/color-settings.js"></script>
+    <script src="assets/js/script.js"></script>
+   
+</body>
+
+</html>

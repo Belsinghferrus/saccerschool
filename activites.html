@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SACCER Matriculation School</title>
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/meanmenu.min.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Color Switcher Mockup -->
+    <link href="assets/css/color-switcher-design.css" rel="stylesheet">
+
+    <!-- Color Themes -->
+    <link id="theme-color-file" href="assets/css/color-themes/default-color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Body Lines -->
+        <!--  -->
+        <div id="main-header-placeholder"></div>
+
+        <div class="main-content-wrapper">
+            <section class="page-title"
+                style="background-image:url(assets/images/background/3.jpg); padding: 130px 0px;">
+                <div class="auto-container">
+                    <h1>Activities</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="index.html">Home</a></li>
+                        <li>Activities</li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <style>
+                /* Unique Activity Card Design */
+                .activity-card {
+                    background: linear-gradient(135deg, #6EAC3A 0%, #4e7d28 100%);
+                    padding: 50px 35px;
+                    border-radius: 30px 0px 30px 0px;
+                    /* Unique asymmetrical shape */
+                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                    border: 2px solid rgba(255, 255, 255, 0.1);
+                    position: relative;
+                    transition: all 0.4s ease;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                /* Hover Animations */
+                .activity-card:hover {
+                    transform: translateY(-10px) scale(1.02);
+                    border-radius: 0px 30px 0px 30px;
+                    /* Shape flips on hover */
+                    box-shadow: 0 20px 40px rgba(110, 172, 58, 0.4);
+                }
+
+                .icon-circle {
+                    width: 70px;
+                    height: 70px;
+                    background: #fff;
+                    color: #E80000;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 35px;
+                    margin-bottom: 20px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                    transition: transform 0.5s ease;
+                }
+
+                .activity-card:hover .icon-circle {
+                    transform: rotateY(360deg);
+                    color: #6EAC3A;
+                }
+
+                /* Grid Control: 2 Columns for Desktop, 1 for Mobile */
+                .activities-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 30px;
+                    max-width: 1100px;
+                    margin: 0 auto;
+                }
+
+                @media (max-width: 800px) {
+                    .activities-grid {
+                        grid-template-columns: 1fr;
+                        /* Switch to 1 card per row on mobile */
+                    }
+                }
+            </style>
+
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+            <section
+                style="padding: 80px 20px; background-color: #ffffff; font-family: 'Arial Black', Gadget, sans-serif;">
+
+                <div style="text-align: center; max-width: 900px; margin: 0 auto 60px auto;">
+                    <h2
+                        style="color: #000; font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 900; text-transform: uppercase; margin-bottom: 10px;">
+                        Activities
+                    </h2>
+                    <div style="width: 150px; height: 8px; background: #E80000; margin: 0 auto 30px;"></div>
+                    <p style="color: #333; font-size: 1.2rem; line-height: 1.8; font-weight: 800;">
+                        At <span style="color: #6EAC3A; text-decoration: underline;">SACCER Matriculation School</span>,
+                        students are encouraged to participate in various co-curricular and extracurricular activities
+                        that support their overall development and build confidence, creativity, and teamwork.
+                    </p>
+                </div>
+
+                <div class="activities-grid">
+
+                    <div class="activity-card">
+                        <div class="icon-circle"><i class="bi bi-palette-fill"></i></div>
+                        <h3
+                            style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 15px; text-transform: uppercase;">
+                            Cultural Activities</h3>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.7; font-weight: 700; margin: 0;">
+                            The school organizes cultural programs, annual day celebrations, and festival events where
+                            students showcase their talents in music, dance, drama, and other artistic performances.
+                        </p>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="icon-circle"><i class="bi bi-dribbble"></i></div>
+                        <h3
+                            style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 15px; text-transform: uppercase;">
+                            Sports Activities</h3>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.7; font-weight: 700; margin: 0;">
+                            Students take part in regular sports and physical activities that promote fitness,
+                            discipline, and sportsmanship through both indoor and outdoor games.
+                        </p>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="icon-circle"><i class="bi bi-vector-pen"></i></div>
+                        <h3
+                            style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 15px; text-transform: uppercase;">
+                            Literary Activities</h3>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.7; font-weight: 700; margin: 0;">
+                            Various literary programs such as essay writing, speech, debate, and quiz competitions are
+                            conducted to improve students’ communication and thinking skills.
+                        </p>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="icon-circle"><i class="bi bi-balloon-heart-fill"></i></div>
+                        <h3
+                            style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 15px; text-transform: uppercase;">
+                            Celebrations</h3>
+                        <p style="color: #fff; font-size: 1.05rem; line-height: 1.7; font-weight: 700; margin: 0;">
+                            Important national days and special occasions like Independence Day, Republic Day, Teachers’
+                            Day, and Children’s Day are celebrated to promote cultural values and awareness among
+                            students.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <!-- End PageWrapper -->
+
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/parallax.min.js"></script>
+    <script src="assets/js/tilt.jquery.min.js"></script>
+    <script src="assets/js/jquery.paroller.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/backtotop.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/parallax-scroll.js"></script>
+
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/validate.js"></script>
+    <script src="assets/js/typeit.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/nav-tool.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/element-in-view.js"></script>
+    <script src="assets/js/color-settings.js"></script>
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>

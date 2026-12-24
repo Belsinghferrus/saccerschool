@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SACCER Matriculation School</title>
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/meanmenu.min.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Color Switcher Mockup -->
+    <link href="assets/css/color-switcher-design.css" rel="stylesheet">
+
+    <!-- Color Themes -->
+    <link id="theme-color-file" href="assets/css/color-themes/default-color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Body Lines -->
+        <!--  -->
+        <div id="main-header-placeholder"></div>
+
+        <div class="main-content-wrapper">
+            <section class="page-title"
+                style="background-image:url(assets/images/background/3.jpg); padding: 130px 0px;">
+                <div class="auto-container">
+                    <h1>School Timing</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="index.html">Home</a></li>
+                        <li>School Timing</li>
+                    </ul>
+                </div>
+            </section>
+            <style>
+    /* Light Theme Timing Dashboard - Unique Namespace: saccer-timing-v25 */
+    .saccer-v25-section {
+        padding: 80px 0;
+        background: #f8fafc;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .saccer-v25-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .saccer-v25-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .saccer-v25-header h2 {
+        font-size: 42px;
+        font-weight: 900;
+        color: #629933; /* Light Green Heading */
+        text-transform: uppercase;
+    }
+
+    .saccer-v25-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr; 
+        gap: 40px;
+    }
+
+    /* 3D Sidebar Cards - No Dark Green */
+    .saccer-v25-info-card {
+        background: #f1f5f9;
+        padding: 30px;
+        border-radius: 25px;
+        margin-bottom: 25px;
+        box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+        border: 4px solid transparent;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .saccer-v25-info-card:hover {
+        transform: translateY(-12px) scale(1.03);
+        background: #ffffff;
+        border-color: #629933; 
+        box-shadow: 15px 15px 30px rgba(98, 153, 51, 0.2);
+    }
+
+    .saccer-v25-info-card h3 {
+        color: #629933; /* Light Green Subheading */
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 15px;
+        border-bottom: 3px solid #E80000; /* Red underline for contrast */
+        display: inline-block;
+    }
+
+    .saccer-v25-info-card p {
+        margin: 10px 0;
+        font-size: 16px;
+        color: #444;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 500;
+    }
+
+    .saccer-v25-info-card b { color: #E80000; font-weight: 800; }
+    .saccer-v25-info-card strong { color: #629933; font-weight: 700; }
+
+    /* Table Styling - Clean Light Theme */
+    .saccer-v25-table-box {
+        background: #ffffff;
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 10px 10px 30px rgba(0,0,0,0.05);
+        border: 2px solid #eef2eb;
+    }
+
+    .saccer-v25-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+    .saccer-v25-table th {
+        background: #629933; /* Light Green Header */
+        color: #ffffff;
+        padding: 20px;
+        text-align: left;
+        font-size: 18px;
+        text-transform: uppercase;
+        border-radius: 15px;
+    }
+
+    .saccer-v25-table td {
+        padding: 18px 20px;
+        background: #f8fafc;
+        font-size: 16px;
+        font-weight: 600;
+        color: #444;
+        transition: 0.3s;
+    }
+
+    .saccer-v25-table tr:hover td {
+        background: #629933;
+        color: #ffffff;
+    }
+
+    .saccer-v25-table td:first-child { border-left: 6px solid #629933; border-radius: 10px 0 0 10px; }
+    .saccer-v25-table td:last-child { border-radius: 0 10px 10px 0; text-align: right; }
+
+    /* Break Highlight remains Red */
+    .saccer-v25-table tr.break-row td {
+        background: #fff5f5;
+        color: #E80000;
+        border-left-color: #E80000;
+    }
+
+
+   
+      .saccer-v25-note {
+        margin-top: 30px;
+        padding: 25px;
+        background: #ffffff;
+     
+        border: 3px dashed #6EAC3A; 
+        border-radius: 15px;
+        font-weight: 700;
+        color: #444;
+        box-shadow: 8px 8px 16px #d1d9e6; 
+        transition: transform 0.3s ease;
+    }
+
+    .saccer-v25-note:hover {
+        transform: scale(1.02);
+    }
+
+    @media (max-width: 991px) {
+        .saccer-v25-wrapper { grid-template-columns: 1fr; }
+        .saccer-v25-table-box { padding: 20px; }
+    }
+</style>
+
+<section class="saccer-v25-section">
+    <div class="saccer-v25-container">
+        
+        <div class="saccer-v25-header">
+            <h2 class="wow fadeIn">School Timings</h2>
+        </div>
+
+        <div class="saccer-v25-wrapper">
+            
+            <div class="saccer-v25-sidebar">
+                <div class="saccer-v25-info-card wow fadeInLeft">
+                    <h3>Classes Timings</h3>
+                    <p>Classes KG to IX <span><b>08:50 A.M – 03:40 P.M</b></span></p>
+                    <p>Classes X <span><b>08:50 A.M – 09:00 A.M</b></span></p>
+                    <p>Assembly (Monday) <span><strong>08:50 A.M – 09:00 A.M</strong></span></p>
+                </div>
+
+                <div class="saccer-v25-info-card wow fadeInLeft" data-wow-delay="0.1s">
+                    <h3>Meeting the Principal</h3>
+                    <p>Meeting Hours <span><b>03:30 P.M – 04:30 P.M</b></span></p>
+                    <p><small style="color:#629933;">*With prior appointment</small></p>
+                </div>
+
+                <div class="saccer-v25-info-card wow fadeInLeft" data-wow-delay="0.2s">
+                    <h3>Meeting the Teachers</h3>
+                    <p>Days <span><strong>All Saturdays (Except 3rd)</strong></span></p>
+                    <p>Meeting Time <span><b>02:40 P.M – 03:00 P.M</b></span></p>
+                </div>
+
+     
+
+<div class="saccer-v25-note wow fadeInUp">
+    <b style="color:#E80000; display:block; margin-bottom:5px;">Important Note:</b>
+    Parents are requested not to visit teachers inside the classroom during class hours. All meetings with teachers should be done only during the designated meeting time.
+</div>
+            </div>
+
+            <div class="saccer-v25-table-box wow fadeInRight">
+                <table class="saccer-v25-table">
+                    <thead>
+                        <tr>
+                            <th>Daily Schedule</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1st Period</td><td>09:15 A.M – 09:55 A.M</td></tr>
+                        <tr><td>2nd Period</td><td>09:55 A.M – 10:35 A.M</td></tr>
+                        <tr class="break-row"><td> Break</td><td>10:35 A.M – 10:45 A.M</td></tr>
+                        <tr><td>3rd Period</td><td>10:45 A.M – 11:25 A.M</td></tr>
+                        
+                        <tr><td>4th Period</td><td>11:25 A.M – 12:05 P.M</td></tr>
+                        <tr><td>5th Period</td><td>12:05 P.M – 12:45 P.M</td></tr>
+                         <tr class="break-row"><td>Lunch Break</td><td>12:45 P.M – 01:30 P.M</td></tr>
+                        <tr><td>6th Period</td><td>01:30 P.M – 02:10 P.M</td></tr>
+                        
+                       
+                        <tr><td>7th Period</td><td>02:10 P.M – 02:50 P.M</td></tr>
+                        <tr><td>8th Period</td><td>02:50 P.M – 03:30 P.M</td></tr>
+                        <tr><td>Diary Work</td><td>03:30 P.M – 03:40 P.M</td></tr>
+                        <tr><td>Office Hours</td><td>09:00 P.M – 03:30 P.M</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <!-- End PageWrapper -->
+
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/parallax.min.js"></script>
+    <script src="assets/js/tilt.jquery.min.js"></script>
+    <script src="assets/js/jquery.paroller.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/backtotop.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/parallax-scroll.js"></script>
+
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/validate.js"></script>
+    <script src="assets/js/typeit.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/nav-tool.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/element-in-view.js"></script>
+    <script src="assets/js/color-settings.js"></script>
+    <script src="assets/js/script.js"></script>
+   
+</body>
+
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SACCER Matriculation School</title>
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/meanmenu.min.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Color Switcher Mockup -->
+    <link href="assets/css/color-switcher-design.css" rel="stylesheet">
+
+    <!-- Color Themes -->
+    <link id="theme-color-file" href="assets/css/color-themes/default-color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Body Lines -->
+        <!--  -->
+        <div id="main-header-placeholder"></div>
+
+        <div class="main-content-wrapper">
+            <section class="page-title"
+                style="background-image:url(assets/images/background/3.jpg); padding: 130px 0px;">
+                <div class="auto-container">
+                    <h1>Facilites</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="index.html">Home</a></li>
+                        <li>facilites</li>
+                    </ul>
+                </div>
+            </section>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+            <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+:root {
+    --grad-green: linear-gradient(135deg, #6EAC3A 0%, #2D5A27 100%);
+    --dark-slate: #0f172a;
+    --text-gray: #475569;
+    --card-bg: #ffffff;
+}
+
+.facilities-section {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f1f5f9;
+    padding: 60px 20px;
+}
+
+.container {
+    max-width: 1400px; /* Increased container width for bigger cards */
+    margin: 0 auto;
+}
+
+.facilities-grid {
+    display: grid;
+    /* Increased min-width from 300px to 400px to make cards wider */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 30px;
+    perspective: 2000px;
+}
+
+.facility-card {
+    background: var(--card-bg);
+    border-radius: 30px;
+    padding: 25px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.facility-card:hover {
+    transform: translateY(-12px) scale(1.02) rotateX(4deg);
+    box-shadow: 0 25px 50px rgba(45, 90, 39, 0.15);
+    border-color: #6EAC3A;
+}
+
+/* Force all images to be the exact same size */
+.img-box {
+    width: 100%;
+    height: 250px; /* Standardized height for all cards */
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+    transform: translateZ(20px);
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This forces different sized images to fit perfectly */
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.facility-card:hover .img-box img {
+    transform: scale(1.1);
+}
+
+.icon-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 50px;
+    height: 50px;
+    background: var(--grad-green);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.facility-card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark-slate);
+    margin: 0 0 12px 0;
+    transform: translateZ(40px);
+}
+
+.facility-card p {
+    font-size: 1rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    transform: translateZ(30px);
+    margin: 0;
+}
+
+/* Shimmer Effect */
+.facility-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-25deg);
+    transition: 0.8s;
+}
+
+.facility-card:hover::before {
+    left: 150%;
+}
+
+@media (max-width: 768px) {
+    .facilities-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .img-box {
+        height: 200px; /* Slightly smaller on mobile */
+    }
+}
+</style>
+
+<section class="facilities-section">
+    <div class="container">
+        <div class="facilities-grid">
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/12.jpg" alt="Classroom">
+                    <div class="icon-badge"><i class="fa-solid fa-chalkboard"></i></div>
+                </div>
+                <h3>Spacious Classrooms</h3>
+                <p>The school has well-ventilated and spacious classrooms designed to create a comfortable learning environment for students. Each classroom is equipped with proper seating arrangements and teaching aids for interactive lessons.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/10.jpg" alt="Smart Class">
+                    <div class="icon-badge"><i class="fa-solid fa-laptop-code"></i></div>
+                </div>
+                <h3>Smart Classrooms</h3>
+                <p>To enhance modern learning, we provide smart classrooms with digital teaching tools. Audio-visual presentations and animations make lessons engaging, helping students grasp complex concepts clearly and enjoyably.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/lib.avif" alt="Library">
+                    <div class="icon-badge"><i class="fa-solid fa-book-open"></i></div>
+                </div>
+                <h3>Library</h3>
+                <p>A well-organized knowledge center with a vast collection of academic books, reference materials, storybooks, and magazines. It encourages reading habits and broadens knowledge beyond the classroom.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/4.jpg" alt="Science Lab">
+                    <div class="icon-badge"><i class="fa-solid fa-microscope"></i></div>
+                </div>
+                <h3>Science Laboratory</h3>
+                <p>Equipped with modern instruments for hands-on exploration. Students perform experiments to understand scientific concepts practically, fostering curiosity and analytical thinking.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/3.jpg" alt="Computer Lab">
+                    <div class="icon-badge"><i class="fa-solid fa-desktop"></i></div>
+                </div>
+                <h3>Computer Laboratory</h3>
+                <p>Modern computers with digital tool access. Students learn fundamentals and programming, developing essential technological skills required in today’s digital world.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/7.avif" alt="Sports">
+                    <div class="icon-badge"><i class="fa-solid fa-volleyball"></i></div>
+                </div>
+                <h3>Playground & Sports</h3>
+                <p>Spacious grounds for cricket, football, and athletics. We promote physical health, teamwork, and sportsmanship through outdoor activities and professional guidance.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/5.webp" alt="Activity">
+                    <div class="icon-badge"><i class="fa-solid fa-masks-theater"></i></div>
+                </div>
+                <h3>Activity & Co-Curricular</h3>
+                <p>Regular programs including music, dance, drawing, drama, and quizzes. These events help students develop creativity, confidence, and leadership qualities.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/safe.png" alt="Security">
+                    <div class="icon-badge"><i class="fa-solid fa-user-shield"></i></div>
+                </div>
+                <h3>Safe & Secure Campus</h3>
+                <p>Top priority safety with disciplined management and continuous supervision. A clean and secure environment ensures students feel comfortable while learning.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/9.webp" alt="Hygiene">
+                    <div class="icon-badge"><i class="fa-solid fa-hand-sparkles"></i></div>
+                </div>
+                <h3>Hygiene & Sanitation</h3>
+                <p>Maintaining separate restroom facilities for boys and girls with regular cleaning. We ensure a healthy and sanitary environment for every student.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/2.webp" alt="Transport">
+                    <div class="icon-badge"><i class="fa-solid fa-bus-simple"></i></div>
+                </div>
+                <h3>Transportation Facility</h3>
+                <p>Safe and reliable bus services with proper safety measures. We ensure students from nearby areas travel comfortably and reach school on time.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/22.webp" alt="Teachers">
+                    <div class="icon-badge"><i class="fa-solid fa-chalkboard-user"></i></div>
+                </div>
+                <h3>Dedicated Faculty</h3>
+                <p>Qualified, experienced, and caring teachers committed to guiding students. They focus on each child's unique ability to help them reach their full potential.</p>
+            </div>
+
+            <div class="facility-card">
+                <div class="img-box">
+                    <img src="assets/images/facilites/development.webp" alt="Holistic">
+                    <div class="icon-badge"><i class="fa-solid fa-seedling"></i></div>
+                </div>
+                <h3>Holistic Development</h3>
+                <p>Emphasizing personality development, moral values, and communication. We ensure all-round growth for a bright and successful future.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <!-- End PageWrapper -->
+
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/parallax.min.js"></script>
+    <script src="assets/js/tilt.jquery.min.js"></script>
+    <script src="assets/js/jquery.paroller.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/backtotop.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/parallax-scroll.js"></script>
+
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/validate.js"></script>
+    <script src="assets/js/typeit.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/nav-tool.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/element-in-view.js"></script>
+    <script src="assets/js/color-settings.js"></script>
+    <script src="assets/js/script.js"></script>
+   
+</body>
+
+</html>

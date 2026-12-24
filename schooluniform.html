@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>SACCER Matriculation School</title>
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/meanmenu.min.css" rel="stylesheet">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Color Switcher Mockup -->
+    <link href="assets/css/color-switcher-design.css" rel="stylesheet">
+
+    <!-- Color Themes -->
+    <link id="theme-color-file" href="assets/css/color-themes/default-color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Body Lines -->
+        <!--  -->
+        <div id="main-header-placeholder"></div>
+
+        <div class="main-content-wrapper">
+            <section class="page-title"
+                style="background-image:url(assets/images/background/3.jpg); padding: 130px 0px;">
+                <div class="auto-container">
+                    <h1>School Uniform</h1>
+                    <ul class="bread-crumb clearfix">
+                        <li><a href="index.html">Home</a></li>
+                        <li>School Uniform</li>
+                    </ul>
+                </div>
+            </section>
+      
+
+          
+            <style>
+    /* Uniform Catalog - Unique Namespace: saccer-uniform-v37 */
+    .saccer-v37-section {
+        padding: 100px 0;
+        background: #f9fbf7;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .saccer-v37-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Elegant Header */
+    .saccer-v37-header {
+        border-left: 10px solid #6EAC3A;
+        padding-left: 30px;
+        margin-bottom: 60px;
+    }
+
+    .saccer-v37-header h2 {
+        font-size: 42px;
+        font-weight: 900;
+        color: #1a3c0e;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .saccer-v37-header p {
+        font-size: 18px;
+        color: #666;
+        margin-top: 10px;
+        max-width: 700px;
+    }
+
+    /* Main Grid */
+    .saccer-v37-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    /* Uniform Card Styling */
+    .saccer-v37-card {
+        background: #ffffff;
+        border-radius: 40px;
+        padding: 50px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #eee;
+        transition: all 0.4s ease;
+    }
+
+    .saccer-v37-card:hover {
+        transform: translateY(-10px);
+        border-color: #6EAC3A;
+    }
+
+    /* Label Badge */
+    .saccer-v37-badge {
+        position: absolute;
+        top: 30px;
+        right: -40px;
+        background: #6EAC3A;
+        color: white;
+        padding: 10px 100px;
+        transform: rotate(45deg);
+        font-weight: 800;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .saccer-v37-card h3 {
+        font-size: 28px;
+        font-weight: 900;
+        color: #1a3c0e;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #f1f1f1;
+        padding-bottom: 15px;
+    }
+
+    /* Itemized List */
+    .saccer-v37-category {
+        margin-bottom: 30px;
+    }
+
+    .saccer-v37-category h4 {
+        color: #E80000;
+        font-size: 16px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .saccer-v37-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 12px;
+        font-size: 15px;
+        color: #444;
+    }
+
+    .saccer-v37-item i {
+        color: #6EAC3A;
+        font-size: 18px;
+    }
+
+    .saccer-v37-item b {
+        color: #1a3c0e;
+        min-width: 70px;
+    }
+
+    /* Specific Note Styling */
+    .saccer-v37-stitching-note {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #777;
+        font-style: italic;
+        padding: 15px;
+        background: #fdfdfd;
+        border-radius: 15px;
+        border: 1px dashed #ddd;
+    }
+
+    /* House Uniform Banner */
+    .saccer-v37-house-banner {
+        grid-column: span 2;
+        margin-top: 30px;
+        background: #1a3c0e;
+        border-radius: 40px;
+        padding: 50px;
+        color: white;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+    }
+
+    .saccer-v37-house-info h3 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .saccer-v37-house-info p {
+        opacity: 0.8;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .saccer-v37-house-details {
+        background: rgba(255,255,255,0.05);
+        padding: 30px;
+        border-radius: 30px;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .saccer-v37-house-details ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .saccer-v37-house-details li {
+        margin-bottom: 10px;
+        font-weight: 600;
+        display: flex;
+        gap: 10px;
+    }
+
+    .saccer-v37-house-details li::before {
+        content: '✓';
+        color: #6EAC3A;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+        .saccer-v37-grid { grid-template-columns: 1fr; }
+        .saccer-v37-house-banner { grid-column: span 1; grid-template-columns: 1fr; }
+    }
+</style>
+
+<section class="saccer-v37-section">
+    <div class="saccer-v37-container">
+
+        <div class="saccer-v37-header wow fadeInLeft">
+            <h2>School Uniform</h2>
+            <p>Students are expected to wear the prescribed school uniform neatly and regularly. Proper uniform promotes discipline, equality, and a sense of belonging.</p>
+        </div>
+
+        <div class="saccer-v37-grid">
+
+            <div class="saccer-v37-card wow fadeInUp">
+                <div class="saccer-v37-badge">Boys</div>
+                <h3>Male Students</h3>
+                
+                <div class="saccer-v37-category">
+                    <h4>Classes KG – V</h4>
+                    <div class="saccer-v37-item"><b>Shirt:</b> Half sleeves with Chinese collar</div>
+                    <div class="saccer-v37-item"><b>Bottom:</b> Shorts</div>
+                    <div class="saccer-v37-item"><b>Shoes:</b> Black shoes with grey socks</div>
+                    <div class="saccer-v37-item"><b>Socks:</b> Knee-high socks</div>
+                </div>
+
+                <div class="saccer-v37-category">
+                    <h4>Classes VI – X</h4>
+                    <div class="saccer-v37-item"><b>Shirt:</b> Half sleeves with Chinese collar</div>
+                    <div class="saccer-v37-item"><b>Bottom:</b> Pants</div>
+                    <div class="saccer-v37-item"><b>Shoes:</b> Black shoes with grey socks</div>
+                </div>
+
+                <div class="saccer-v37-stitching-note">
+                    Uniform sample material will be provided by the school, and stitching should be done by the parents.
+                </div>
+            </div>
+
+            <div class="saccer-v37-card wow fadeInUp" data-wow-delay="0.1s">
+                <div class="saccer-v37-badge">Girls</div>
+                <h3>Female Students</h3>
+
+                <div class="saccer-v37-category">
+                    <h4>Classes KG – X</h4>
+                    <div class="saccer-v37-item"><b>Uniform:</b> Single-piece Pinafore with Shirt (Chinese collar)</div>
+                    <div class="saccer-v37-item"><b>Shoes:</b> Black shoes with knee-high grey socks</div>
+                    <div class="saccer-v37-item"><b>Tights:</b> Grey colour inner tights</div>
+                </div>
+
+                <div class="saccer-v37-stitching-note" style="margin-top: 130px;">
+                    Uniform sample material will be provided by the school, and stitching should be done by the parents.
+                </div>
+            </div>
+
+            <div class="saccer-v37-house-banner wow zoomIn">
+                <div class="saccer-v37-house-info" >
+                    <h3 style="color: #f1f1f1;">House Uniform</h3>
+                    <p style="color: #f1f1f1;">Expected during sports days, physical education classes, and other school activities as instructed by the school.</p>
+                </div>
+                <div class="saccer-v37-house-details">
+                    <ul>
+                        <li>T-Shirt and Track Pants (Provided by school)</li>
+                        <li>Black shoes with grey socks</li>
+                        <li>For both boys and girls</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <!-- End PageWrapper -->
+
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/parallax.min.js"></script>
+    <script src="assets/js/tilt.jquery.min.js"></script>
+    <script src="assets/js/jquery.paroller.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/backtotop.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/parallax-scroll.js"></script>
+
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <script src="assets/js/ScrollSmoother.min.js"></script>
+
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/validate.js"></script>
+    <script src="assets/js/typeit.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/nav-tool.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/element-in-view.js"></script>
+    <script src="assets/js/color-settings.js"></script>
+    <script src="assets/js/script.js"></script>
+    
+</body>
+
+</html>
