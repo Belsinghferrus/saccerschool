@@ -9,7 +9,7 @@
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/meanmenu.min.css" rel="stylesheet">
     <link href="assets/css/responsive.css" rel="stylesheet">
-
+    <link href="assets/css/saccer.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
@@ -196,15 +196,13 @@
                     <h2>Contact <span style="color: #6EAC3A;">Us</span></h2>
                     <p>SACCER Matriculation School, Nagercoil</p>
 
-                    <form action="mailsend.php" method="POST">
-                        <input type="hidden" name="form_type" value="contact">
-
-                        <input type="text" name="name" class="input-box" placeholder="Your Name" required>
-                        <input type="email" name="email" class="input-box" placeholder="Email Address" required>
-                        <textarea name="message" class="input-box" rows="4" placeholder="Your Message"
-                            required></textarea>
-
-                        <button type="submit" class="send-btn">Send Message Now</button>
+                    <form class="js-enquiry" data-kind="General enquiry" data-whatsapp="919042473089" method="post">
+                        <input type="text" name="name" class="input-box" placeholder="Your Name" aria-label="Your name" required>
+                        <input type="tel" name="phone" class="input-box" placeholder="Phone Number" aria-label="Phone number" required>
+                        <input type="email" name="email" class="input-box" placeholder="Email Address (optional)" aria-label="Email address">
+                        <textarea name="message" class="input-box" rows="4" placeholder="Your Message" aria-label="Your message" required></textarea>
+                        <button type="submit" class="send-btn js-whatsapp"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+                        <p class="js-form-status" role="status" aria-live="polite"></p>
                     </form>
 
                     <div class="contact-info-footer">
@@ -214,7 +212,7 @@
                         </div>
                         <div class="info-item">
                             <i class="bi bi-envelope-at-fill" style="color: #6EAC3A;"></i>
-                            <span>saccer.martic@gmail.com</span>
+                            <span>saccer.matric@gmail.com</span>
                         </div>
                         <div class="info-item">
                             <i class="bi bi-telephone-fill" style="color: #6EAC3A;"></i>
@@ -222,7 +220,7 @@
                         </div>
                         <div class="info-item">
                             <i class="bi bi-phone-fill" style="color: #E80000;"></i>
-                            <span>+91 99767 33089</span>
+                            <span>+91 90424 73089</span>
                         </div>
                     </div>
                 </div>
@@ -264,7 +262,7 @@
     <script src="assets/js/ScrollTrigger.min.js"></script>
     <script src="assets/js/ScrollToPlugin.min.js"></script>
     <script src="assets/js/ScrollSmoother.min.js"></script>
-
+    <script src="assets/js/saccer.js"></script>
     <script src="assets/js/isotope.js"></script>
     <script src="assets/js/jquery.marquee.min.js"></script>
     <script src="assets/js/validate.js"></script>

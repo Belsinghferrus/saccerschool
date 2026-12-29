@@ -1,0 +1,5 @@
+/* SACCER custom styles */
+form.js-enquiry .js-whatsapp { background: #0b7a3e; color: #ffffff; }
+form.js-enquiry .js-whatsapp:hover { background: #075e2f; }
+form.js-enquiry .js-form-status { margin: 12px 0 0; font-size: 15px; }
+form.js-enquiry .js-form-status:empty { display: none; }
