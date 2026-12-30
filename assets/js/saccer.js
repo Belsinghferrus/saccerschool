@@ -1,4 +1,4 @@
-/* SACCER custom features. Kept separate from the template's script.js. */
+/* SACCER enquiry forms: open WhatsApp with the details typed in. */
 (function () {
 	'use strict';
 
@@ -16,12 +16,10 @@
 	}
 
 	document.querySelectorAll('form.js-enquiry').forEach(function (form) {
-		var status = form.querySelector('.js-form-status');
-
 		form.addEventListener('submit', function (event) {
 			event.preventDefault();
 			var url = whatsappUrl(form);
-			status.textContent = 'WhatsApp is opening. Press Send there to finish your enquiry.';
+			form.querySelector('.js-form-status').textContent = 'WhatsApp is opening. Press Send there to finish your enquiry.';
 			if (!window.open(url, '_blank')) window.location.href = url;
 		});
 	});

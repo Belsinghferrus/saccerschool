@@ -1,4 +1,6 @@
 /* SACCER custom styles */
+form.js-enquiry button + button { margin-top: 12px; }
+form.js-enquiry button:disabled { opacity: .6; cursor: wait; }
 
 /* ---------- Enquiry forms ---------- */
 form.js-enquiry .js-whatsapp { background: #0b7a3e; color: #ffffff; }
