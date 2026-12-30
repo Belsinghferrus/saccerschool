@@ -1,5 +1,78 @@
 /* SACCER custom styles */
+
+/* ---------- Enquiry forms ---------- */
 form.js-enquiry .js-whatsapp { background: #0b7a3e; color: #ffffff; }
 form.js-enquiry .js-whatsapp:hover { background: #075e2f; }
 form.js-enquiry .js-form-status { margin: 12px 0 0; font-size: 15px; }
 form.js-enquiry .js-form-status:empty { display: none; }
+
+/* ---------- Homepage hero: the school gate ---------- */
+.gate { position: relative; overflow: hidden; background: #30590c; }
+.gate-photo { position: relative; overflow: hidden; }
+.gate-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 49% 0; transform-origin: 50% 60%; }
+.gate-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; }
+.gate-text h1 { margin: 0; color: #fff; font-family: Arial, sans-serif; font-weight: 700; line-height: 1.2; text-transform: uppercase; text-wrap: balance; }
+.gate-text p { margin: 10px 0 0; color: #fff; font-size: 18px; line-height: 1.5; }
+.gate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.gate-call { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; font-size: 18px; font-weight: 600; white-space: nowrap; }
+.gate-call:hover { color: #ffc107; }
+.gate-actions a:focus-visible { outline: 3px solid #ffc107; outline-offset: 3px; }
+
+/* Desktop: text sits on the road in front of the gate */
+@media (min-width: 992px) {
+	.gate { height: calc(100svh - 96px); min-height: 520px; max-height: 1000px; }
+	.gate-photo { height: 100%; }
+	.gate-photo::after { height: 58%; background: linear-gradient(to top, rgba(24, 46, 5, .96) 0%, rgba(24, 46, 5, .88) 34%, rgba(24, 46, 5, 0) 100%); }
+	.gate-content { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 40px; }
+	.gate-content .auto-container { display: flex; align-items: center; justify-content: space-between; gap: 48px; max-width: none; padding: 0 104px 0 44px; }
+	.gate-text h1 { font-size: clamp(30px, 3vw, 46px); }
+	.gate-actions { flex: none; }
+
+	/* Scrolling moves you in towards the gate */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) {
+			.gate-photo img { animation: walk-in linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+			@keyframes walk-in { to { transform: scale(1.5); } }
+		}
+	}
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+	.gate-actions { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* Phone and tablet: the photo fades into the green panel */
+@media (max-width: 991px) {
+	.gate-photo { aspect-ratio: 1 / 1; max-height: 58svh; width: 100%; }
+	.gate-photo::after { height: 34%; background: linear-gradient(to top, #30590c 0%, rgba(48, 89, 12, .75) 30%, rgba(48, 89, 12, 0) 100%); }
+	.gate-content { position: relative; margin-top: -26px; padding-bottom: 34px; }
+	.gate-text h1 { font-size: clamp(27px, 7.6vw, 40px); }
+	.gate-text p { font-size: 17px; }
+	.gate-actions { margin-top: 22px; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+	.gate-content .auto-container { max-width: none; padding: 0 44px; }
+}
+/* Short phones: keep the button above the bottom bar */
+@media (max-width: 575px) and (max-height: 700px) {
+	.gate-photo { max-height: 45svh; }
+	.gate-actions { margin-top: 16px; }
+}
+/* On phones the bottom bar already has Call */
+@media (max-width: 575px) {
+	.gate-actions .gate-call { display: none; }
+}
+
+/* Rounded navbar: the photo starts lower, so the navbar never covers the sign */
+@media (min-width: 992px) {
+	.home .body-lines { display: none; }
+	.home .gate { height: 100svh; min-height: 620px; padding-top: 104px; }
+}
+/* Small laptops: keep the menu on one line */
+@media (min-width: 1024px) and (max-width: 1365px) {
+	.home .main-header.header-style-two .main-menu .navigation { display: flex; flex-wrap: nowrap; }
+	.home .main-header.header-style-two .main-menu .navigation > li { margin-right: clamp(8px, calc((100vw - 960px) * .08), 26px); }
+	.home .main-header.header-style-two .main-menu .navigation > li > a { padding-left: 0; font-size: 15px; white-space: nowrap; }
+	.home .main-header .logo-box { width: auto; min-width: 0; padding-right: 0; margin-right: 0; }
+	.home .main-header.header-style-two .header-lower .logo img { height: 56px; width: auto; }
+	.home .main-header .nav-outer { margin-left: auto; }
+}
