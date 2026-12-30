@@ -1,4 +1,5 @@
 
+    <footer class="main-footer style-two">
 		<div class="auto-container">
 			<div class="inner-container">
 				<!-- Widgets Section -->
@@ -81,4 +82,29 @@
 				</div>
 			</div>
 		</div>
-	
+	</footer>
+<!-- Sticky Buttons -->
+<style>
+	.quick-bar a { position: fixed; right: 0; z-index: 990; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 15px; font-weight: 700; line-height: 1.2; }
+	.quick-bar a:hover { color: #fff; filter: brightness(.9); }
+	.quick-bar a:focus-visible { outline: 3px solid #ffc107; outline-offset: -3px; }
+	.quick-bar .qb-enquire { top: 50%; padding: 18px 12px; background: #c40000; border-radius: 0 10px 10px 0; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); }
+	.quick-bar .qb-whatsapp { right: 20px; bottom: 90px; width: 54px; height: 54px; font-size: 28px; background: #0b7a3e; border-radius: 50%; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+	.quick-bar .qb-call, .quick-bar .qb-short { display: none; }
+	#enquiry { scroll-margin-top: 110px; }
+
+	@media (max-width: 991px) {
+		.quick-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 990; display: flex; }
+		.quick-bar a, .quick-bar .qb-enquire, .quick-bar .qb-whatsapp { position: static; flex: 1; width: auto; height: 56px; padding: 0 6px; font-size: 15px; border-radius: 0; box-shadow: none; writing-mode: horizontal-tb; transform: none; }
+		.quick-bar .qb-call { display: flex; background: #2d5a1b; }
+		.quick-bar .qb-short { display: inline; }
+		.quick-bar .qb-long { display: none; }
+		body { padding-bottom: 56px; }
+		.progress-wrap { bottom: 76px; }
+	}
+</style>
+<div class="quick-bar">
+	<a class="qb-call" href="tel:+919042473089"><i class="fa-solid fa-phone"></i> Call</a>
+	<a class="qb-whatsapp" href="https://wa.me/919042473089?text=Hello%2C%20I%20would%20like%20to%20know%20about%20admissions%20at%20SACCER%20School." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span class="qb-short">WhatsApp</span></a>
+	<a class="qb-enquire" href="admission-policies.html#enquiry"><span class="qb-long">Admissions Open – Enquire Now</span><span class="qb-short">Enquire</span></a>
+</div>
