@@ -27,7 +27,7 @@
 		'.wa-form input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid #8a8a8a;border-radius:22px;font-size:16px;color:#222;background:#fff}' +
 		'.wa-form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#0b7a3e;color:#fff;font-size:17px;cursor:pointer}' +
 		'.wa-chat button:focus-visible,.wa-chat input:focus-visible{outline:3px solid #ffc107;outline-offset:1px}' +
-		'@media(max-width:991px){.wa-chat{right:12px;bottom:68px;width:min(330px,calc(100vw - 24px))}}' +
+		'@media(max-width:991px){.wa-chat{right:12px;bottom:140px;width:min(330px,calc(100vw - 24px))}}' +
 		'@media(prefers-reduced-motion:reduce){.wa-chat{transition:none}}';
 	document.head.appendChild(style);
 
@@ -87,9 +87,12 @@
 	});
 
 	// Open by itself, but never over the menu or while someone is filling in a form.
-	setTimeout(function () {
+    function autoOpen() {
+		// Wait until the admission popup is closed.
+		if (document.querySelector('dialog[open]')) { setTimeout(autoOpen, OPEN_AFTER); return; }
 		var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
 		var menuOpen = document.body.classList.contains('mobile-menu-visible');
 		if (!seen() && !typing && !menuOpen) open();
-	}, OPEN_AFTER);
+	}
+	setTimeout(autoOpen, OPEN_AFTER);
 })();

@@ -76,3 +76,44 @@ form.js-enquiry .js-form-status:empty { display: none; }
 	.home .main-header.header-style-two .header-lower .logo img { height: 56px; width: auto; }
 	.home .main-header .nav-outer { margin-left: auto; }
 }
+
+
+
+
+
+
+/* ---------- Admission popup ---------- */
+.admit { position: fixed; inset: 0; margin: auto; width: min(800px, calc(100vw - 32px)); max-width: none; height: fit-content; max-height: calc(100dvh - 32px); padding: 0; overflow: hidden auto; border: 0; border-radius: 22px; background: #30590c; color: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.admit[open] { display: grid; grid-template-columns: 44% 1fr; animation: admit-in .45s cubic-bezier(.2, .8, .2, 1); }
+.admit::backdrop { background: rgba(12, 24, 3, .72); animation: admit-fade .3s; }
+@keyframes admit-in { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+@keyframes admit-fade { from { opacity: 0; } }
+html:has(.admit[open]) { overflow: hidden; }
+
+.admit-photo { overflow: hidden; border-radius: 0 50% 50% 0 / 0 50% 50% 0; border-right: 8px solid #ffc107; }
+.admit-photo img { display: block; width: 100%; height: 100%; min-height: 470px; object-fit: cover; object-position: 50% 22%; }
+
+.admit-body { align-self: center; padding: 44px 40px 40px 34px; }
+.admit-body h2 { margin: 0; color: #fff; font-family: Arial, sans-serif; font-size: 27px; font-weight: 700; line-height: 1.15; text-transform: uppercase; }
+.admit-body h2 span { display: block; margin-top: 4px; color: #ffc107; font-size: clamp(58px, 8.4vw, 80px); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.admit-body p { margin: 18px 0 26px; color: #fff; font-size: 18px; line-height: 1.6; }
+.admit-call { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; margin-top: 14px; color: #fff; font-size: 18px; font-weight: 600; }
+.admit-call:hover { color: #ffc107; }
+.admit-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .35); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.admit-close:hover { background: #000; }
+.admit a:focus-visible, .admit-close:focus-visible { outline: 3px solid #ffc107; outline-offset: 3px; }
+
+@media (max-width: 640px) {
+	.admit { width: min(400px, calc(100vw - 32px)); }
+	.admit[open] { display: block; }
+	.admit-photo { height: min(230px, 32dvh); border-radius: 0 0 50% 50% / 0 0 16% 16%; border-right: 0; border-bottom: 6px solid #ffc107; }
+	.admit-photo img { min-height: 0; object-position: 50% 24%; }
+	.admit-body { padding: 20px 22px 20px; text-align: center; }
+	.admit-body h2 { font-size: 22px; }
+	.admit-body h2 span { font-size: 58px; }
+	.admit-body p { margin: 12px 0 18px; font-size: 16px; line-height: 1.5; }
+	.admit-call { margin: 8px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.admit[open], .admit::backdrop { animation: none; }
+}

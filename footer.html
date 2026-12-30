@@ -92,15 +92,15 @@
 	.quick-bar .qb-whatsapp { right: 20px; bottom: 90px; width: 54px; height: 54px; font-size: 28px; background: #0b7a3e; border-radius: 50%; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 	.quick-bar .qb-call, .quick-bar .qb-short { display: none; }
 	#enquiry { scroll-margin-top: 110px; }
-
 	@media (max-width: 991px) {
 		.quick-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 990; display: flex; }
-		.quick-bar a, .quick-bar .qb-enquire, .quick-bar .qb-whatsapp { position: static; flex: 1; width: auto; height: 56px; padding: 0 6px; font-size: 15px; border-radius: 0; box-shadow: none; writing-mode: horizontal-tb; transform: none; }
-		.quick-bar .qb-call { display: flex; background: #2d5a1b; }
-		.quick-bar .qb-short { display: inline; }
+		.quick-bar .qb-call, .quick-bar .qb-enquire { position: static; display: flex; flex: 1; height: 56px; padding: 0 6px; font-size: 16px; border-radius: 0; writing-mode: horizontal-tb; transform: none; }
+		.quick-bar .qb-call { background: #2d5a1b; }
+		.quick-bar .qb-enquire .qb-short { display: inline; }
 		.quick-bar .qb-long { display: none; }
+		.quick-bar .qb-whatsapp { right: 16px; bottom: 72px; width: 58px; height: 58px; font-size: 32px; }
 		body { padding-bottom: 56px; }
-		.progress-wrap { bottom: 76px; }
+		.progress-wrap { right: 27px; bottom: 142px; }
 	}
 </style>
 <div class="quick-bar">
