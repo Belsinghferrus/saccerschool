@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saccerschool.org/sitemap.xml
