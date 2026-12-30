@@ -1,4 +1,25 @@
+# Search engines: everything is open
 User-agent: *
 Allow: /
+
+# AI assistants and AI search: welcome
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+Allow: /
+
+# AI training: pages are open, student event photos are not
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /assets/images/events/
 
 Sitemap: https://saccerschool.org/sitemap.xml

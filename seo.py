@@ -1,11 +1,17 @@
-"""Adds SEO tags to every page. Safe to run more than once.
+"""SEO for the SACCER School website. Safe to run more than once.
 Run inside the project folder:  python3 seo.py
+
+Run it again after you change header.html, footer.html, or anything in this file.
 """
 import html, json, os, re
 from datetime import date
 
 SITE = 'https://saccerschool.org'
-SHARE_IMAGE = SITE + '/assets/images/share.webp'
+SHARE_IMAGE = SITE + '/assets/images/share.jpg'
+
+# Google Search Console: paste only the code from its HTML tag, if you use that method.
+GOOGLE_VERIFICATION = ''
+
 START, END = '<!-- SEO start -->', '<!-- SEO end -->'
 
 # file: (title, description)
@@ -54,16 +60,49 @@ PAGES = {
 NOT_IN_SITEMAP = ['eventsgallery.html']  # it only shows photos chosen from the Events page
 
 SCHOOL = {
- '@context': 'https://schema.org', '@type': 'School', '@id': SITE + '/#school',
+ '@type': 'School', '@id': SITE + '/#school',
  'name': 'SACCER Matriculation School',
  'alternateName': ['SACCER School', 'SACCER Matric School'],
  'url': SITE + '/', 'logo': SITE + '/assets/images/logo.png', 'image': SHARE_IMAGE,
  'slogan': 'A green school for future leaders',
  'foundingDate': '2003',
  'telephone': '+91 90424 73089', 'email': 'saccer.matric@gmail.com',
+ 'parentOrganization': {'@type': 'NGO', 'name': 'South Asian Community Centre for Education and Research (SACCER)', 'url': SITE + '/aboutthe-trust.html'},
+ 'areaServed': 'Kanyakumari district, Tamil Nadu',
+ 'hasMap': 'https://www.google.com/maps/search/?api=1&query=SACCER+Matriculation+School+Erumbukadu+Nagercoil',
  'address': {'@type': 'PostalAddress', 'streetAddress': 'East Pulluvilai, Erumbukadu',
   'addressLocality': 'Nagercoil', 'addressRegion': 'Tamil Nadu', 'postalCode': '629004', 'addressCountry': 'IN'},
 }
+
+# Shown at the bottom of the Admissions page, and given to search engines.
+# Every answer comes from the school's own pages. Keep them true.
+FAQ = [
+ ('Which classes does SACCER School have?',
+  'Pre-KG to Class 10. Admission to each class depends on the seats available.'),
+ ('What age can my child join Pre-KG?',
+  'Children who have completed 2½ years of age can join Pre-KG.'),
+ ('When is registration for admission?',
+  'Registration is generally held in March, April and May. Applying early gives you a better chance of a seat.'),
+ ('Which documents are needed for admission?',
+  'Photocopies of the birth certificate, community certificate and Aadhaar card, the original Transfer Certificate (TC), and one passport size photo of the student.'),
+ ('Is SACCER an English-medium school?',
+  'Yes. The medium of instruction is English, and special care is taken to help students speak it with confidence.'),
+ ('What are the school timings?',
+  'Classes from KG to IX run from 8:50 AM to 3:40 PM.'),
+ ('Is there a school bus?',
+  'Yes, for students from nearby areas. Call or WhatsApp +91 90424 73089 to ask about your route.'),
+ ('Where is the school?',
+  'East Pulluvilai, Erumbukadu, Nagercoil 629004, in Kanyakumari district, Tamil Nadu.'),
+ ('What does SACCER stand for?',
+  'South Asian Community Centre for Education and Research, the non-profit educational trust that runs the school.'),
+]
+
+# AI assistants and AI search. Remove a name to stop allowing it by name.
+AI_SEARCH = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
+ 'Perplexity-User', 'DuckAssistBot']
+# These collect data for training AI. They may read the pages, but not the students' event photos.
+AI_TRAINING = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent']
+STUDENT_PHOTOS = '/assets/images/events/'
 
 # Descriptions for images that have none
 ALT = {
@@ -90,6 +129,79 @@ def fill_alt(text):
         return tag
     return re.sub(r'<img\b[^>]*>', fix, text)
 
+def structured_data(name, url, title, desc):
+    school_ref = {'@id': SITE + '/#school'}
+    page = {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc,
+     'inLanguage': 'en-IN', 'isPartOf': {'@id': SITE + '/#website'}, 'about': school_ref}
+    graph = [page]
+    if name == 'index.html':
+        graph = [SCHOOL, {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/',
+         'name': 'SACCER Matriculation School', 'alternateName': 'SACCER School',
+         'inLanguage': 'en-IN', 'publisher': school_ref}, page]
+    else:
+        page['breadcrumb'] = {'@id': url + '#breadcrumb'}
+        graph.append({'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+         {'@type': 'ListItem', 'position': 2, 'name': title.split(' | ')[0], 'item': url}]})
+    if name == 'contact.html':
+        page['@type'] = 'ContactPage'
+        graph.append(SCHOOL)
+    if name == 'aboutthe-school.html':
+        page['@type'] = 'AboutPage'
+    if name == 'admission-policies.html':
+        graph.append({'@type': 'FAQPage', '@id': url + '#faq', 'mainEntity': [
+         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]})
+    return {'@context': 'https://schema.org', '@graph': graph}
+
+def between(text, start, end, block):
+    return re.sub(re.escape(start) + r'.*?' + re.escape(end), lambda m: block, text, count=1, flags=re.S)
+
+def static_part(text, div_id, part):
+    """Put the menu or footer inside the page, for crawlers that do not run JavaScript.
+    script.js still loads the latest header.html and footer.html for visitors."""
+    start, end = '<!-- %s start -->' % div_id, '<!-- %s end -->' % div_id
+    block = start + '\n' + part.strip() + '\n' + end
+    if start in text:
+        return between(text, start, end, block)
+    empty = '<div id="%s"></div>' % div_id
+    return text.replace(empty, '<div id="%s">%s</div>' % (div_id, block), 1)
+
+FAQ_CSS = '''<style>
+.faq { padding: 70px 0 80px; background: #fff; }
+.faq h2 { margin: 0 0 28px; color: #30590c; font-family: Arial, sans-serif; font-size: clamp(26px, 3vw, 38px); font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+.faq-list { max-width: 900px; }
+.faq details { border-bottom: 1px solid #cfd8c6; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; color: #22310f; font-size: 19px; font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; width: 34px; height: 34px; border-radius: 50%; background: #30590c; color: #fff; font-size: 24px; font-weight: 400; line-height: 33px; text-align: center; }
+.faq details[open] summary::after { content: '\\2212'; background: #ffc107; color: #22310f; }
+.faq summary:focus-visible { outline: 3px solid #ffc107; outline-offset: 3px; }
+.faq p { margin: 0; padding: 0 54px 22px 0; color: #373737; font-size: 17px; line-height: 1.65; }
+</style>'''
+
+def add_faq(text):
+    items = '\n'.join('<details%s><summary>%s</summary><p>%s</p></details>' %
+     (' open' if i == 0 else '', html.escape(q), html.escape(a)) for i, (q, a) in enumerate(FAQ))
+    block = '<!-- FAQ start -->\n%s\n<section class="faq" id="faq"><div class="auto-container">\n<h2>Questions parents ask</h2>\n<div class="faq-list">\n%s\n</div>\n</div></section>\n<!-- FAQ end -->' % (FAQ_CSS, items)
+    if '<!-- FAQ start -->' in text:
+        return between(text, '<!-- FAQ start -->', '<!-- FAQ end -->', block)
+    form = re.search(r'<section class="admission-section"[^>]*>.*?</section>', text, re.S)
+    if not form:
+        print('FAQ not added: admission form section not found')
+        return text
+    return text[:form.end()] + '\n' + block + text[form.end():]
+
+def lazy_images(text):
+    """Load pictures lower on the page only when they are needed."""
+    def fix(match):
+        tag = match.group(0)
+        if 'loading=' in tag or 'fetchpriority' in tag or 'logo.png' in tag:
+            return tag
+        return tag.replace('<img', '<img loading="lazy"', 1)
+    head, sep, body = text.partition('<body')
+    parts = re.split(r'(<script\b.*?</script>)', body, flags=re.S)
+    return head + sep + ''.join(p if p.startswith('<script') else re.sub(r'<img\b[^>]*>', fix, p) for p in parts)
+
 def seo_block(name, title, desc):
     url = SITE + '/' + ('' if name == 'index.html' else name)
     t, d = html.escape(title), html.escape(desc)
@@ -106,9 +218,16 @@ def seo_block(name, title, desc):
      '<meta property="og:image:height" content="630">',
      '<meta property="og:locale" content="en_IN">',
      '<meta name="twitter:card" content="summary_large_image">',
-     '<link rel="icon" href="assets/images/favicon.png" type="image/png">']
-    if name == 'index.html':
-        lines.append('<script type="application/ld+json">\n%s\n</script>' % json.dumps(SCHOOL, indent=1, ensure_ascii=False))
+     '<meta name="robots" content="index, follow, max-image-preview:large">',
+     '<meta name="theme-color" content="#30590c">',
+     '<link rel="icon" href="favicon.ico" sizes="32x32">',
+     '<link rel="icon" href="assets/images/favicon/favicon-96.png" type="image/png" sizes="96x96">',
+     '<link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">',
+     '<link rel="manifest" href="site.webmanifest">']
+    if GOOGLE_VERIFICATION:
+        lines.append('<meta name="google-site-verification" content="%s">' % html.escape(GOOGLE_VERIFICATION))
+    lines.append('<script type="application/ld+json">\n%s\n</script>' %
+     json.dumps(structured_data(name, url, title, desc), indent=1, ensure_ascii=False))
     lines.append(END)
     return '\n'.join(lines)
 
@@ -122,6 +241,14 @@ def write(name, text):
 
 if not os.path.exists('index.html') or not os.path.isdir('assets'):
     raise SystemExit('Run this inside the saccer project folder (where index.html is).')
+
+for name in ('header.html', 'footer.html'):
+    if os.path.exists(name):
+        write(name, fill_alt(read(name)))
+header = read('header.html')
+footer = read('footer.html')
+found = re.search(r'<footer\b.*?</footer>', footer, re.S)
+footer = found.group(0) if found else footer
 
 done = []
 for name, (title, desc) in PAGES.items():
@@ -140,16 +267,85 @@ for name, (title, desc) in PAGES.items():
         continue
     text = re.sub(r'<html\s*>', '<html lang="en">', text, count=1)
     text = text.replace(', maximum-scale=1.0, user-scalable=0', '')  # let people zoom in
-    write(name, fill_alt(text))
+    if name == 'admission-policies.html':
+        text = add_faq(text)
+    text = lazy_images(fill_alt(text))
+    text = static_part(text, 'main-header-placeholder', header)
+    text = static_part(text, 'footer-placeholder', footer)
+    write(name, text)
     done.append(name)
 
-for name in ('header.html', 'footer.html'):
-    if os.path.exists(name):
-        write(name, fill_alt(read(name)))
+# The previous company's blank template page should not appear in search.
+if os.path.exists('boiler.html'):
+    text = read('boiler.html')
+    if 'noindex' not in text:
+        write('boiler.html', text.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
 today = date.today().isoformat()
 urls = ''.join('  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, '' if n == 'index.html' else n, today)
                for n in done if n not in NOT_IN_SITEMAP)
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
-write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
-print('Updated %d pages, sitemap.xml and robots.txt' % len(done))
+robots = ['# Search engines: everything is open', 'User-agent: *', 'Allow: /', '',
+ '# AI assistants and AI search: welcome']
+robots += ['User-agent: ' + bot for bot in AI_SEARCH] + ['Allow: /', '',
+ '# AI training: pages are open, student event photos are not']
+robots += ['User-agent: ' + bot for bot in AI_TRAINING] + ['Allow: /', 'Disallow: ' + STUDENT_PHOTOS, '',
+ 'Sitemap: %s/sitemap.xml' % SITE, '']
+write('robots.txt', '\n'.join(robots))
+
+# A plain summary for AI assistants
+llms = ['# SACCER Matriculation School', '',
+ '> English-medium matriculation school in Erumbukadu, Nagercoil, Kanyakumari district, Tamil Nadu, India. Pre-KG to Class 10. Founded in 2003.', '',
+ 'SACCER stands for South Asian Community Centre for Education and Research, the non-profit educational trust that runs the school. Its tagline is "a green school for future leaders".', '',
+ '- Address: East Pulluvilai, Erumbukadu, Nagercoil 629004, Tamil Nadu, India',
+ '- Phone and WhatsApp: +91 90424 73089', '- Landline: 04652-290295',
+ '- Email: saccer.matric@gmail.com', '', '## Common questions', '']
+for q, a in FAQ:
+    llms += ['### ' + q, a, '']
+llms += ['## Pages', '']
+llms += ['- [%s](%s/%s): %s' % (PAGES[n][0].split(' | ')[0], SITE, '' if n == 'index.html' else n, PAGES[n][1])
+ for n in done if n not in NOT_IN_SITEMAP]
+write('llms.txt', '\n'.join(llms) + '\n')
+
+icons = 'assets/images/favicon/'
+write('site.webmanifest', json.dumps({'name': 'SACCER Matriculation School', 'short_name': 'SACCER School',
+ 'start_url': '/', 'display': 'browser', 'background_color': '#ffffff', 'theme_color': '#30590c',
+ 'icons': [{'src': icons + 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+  {'src': icons + 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+  {'src': icons + 'icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=1) + '\n')
+
+write('404.html', '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found | SACCER Matriculation School</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #30590c; color: #fff; font: 18px/1.6 Roboto, Arial, sans-serif; text-align: center; }
+main { padding: 32px 22px; max-width: 540px; }
+img { width: 110px; height: 110px; }
+h1 { margin: 18px 0 10px; font: 700 34px/1.2 Arial, sans-serif; }
+a { display: inline-block; margin: 8px 6px 0; padding: 13px 24px; border-radius: 50px; background: #ffc107; color: #22310f; font-weight: 700; text-decoration: none; }
+a + a { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<img src="/assets/images/favicon/icon-192.png" alt="">
+<h1>We could not find that page</h1>
+<p>The link may be old or mistyped. Start from the home page, or send us an admission enquiry.</p>
+<a href="/">Go to home page</a><a href="/admission-policies.html">Admissions</a>
+</main>
+</body>
+</html>
+''')
+
+missing = [f for f in ('favicon.ico', icons + 'favicon-96.png', icons + 'apple-touch-icon.png', icons + 'icon-192.png',
+ icons + 'icon-512.png', icons + 'icon-maskable-512.png', 'assets/images/share.jpg') if not os.path.exists(f)]
+print('Updated %d pages' % len(done))
+print('Created sitemap.xml, robots.txt, llms.txt, site.webmanifest and 404.html')
+if missing:
+    print('MISSING FILES, please add:', ', '.join(missing))
