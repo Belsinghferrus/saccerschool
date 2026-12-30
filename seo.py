@@ -104,7 +104,7 @@ AI_SEARCH = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User',
  'Perplexity-User', 'DuckAssistBot']
 # These collect data for training AI. They may read the pages, but not the students' event photos.
 AI_TRAINING = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent']
-STUDENT_PHOTOS = '/assets/images/events/'
+STUDENT_PHOTOS = ['/assets/images/events/', '/assets/images/blog/']
 
 # Descriptions for images that have none
 ALT = {
@@ -290,8 +290,8 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 robots = ['# Search engines: everything is open', 'User-agent: *', 'Allow: /', '',
  '# AI assistants and AI search: welcome']
 robots += ['User-agent: ' + bot for bot in AI_SEARCH] + ['Allow: /', '',
- '# AI training: pages are open, student event photos are not']
-robots += ['User-agent: ' + bot for bot in AI_TRAINING] + ['Allow: /', 'Disallow: ' + STUDENT_PHOTOS, '',
+ '# AI training: pages are open, student photos are not']
+robots += ['User-agent: ' + bot for bot in AI_TRAINING] + ['Allow: /'] + ['Disallow: ' + p for p in STUDENT_PHOTOS] + ['',
  'Sitemap: %s/sitemap.xml' % SITE, '']
 write('robots.txt', '\n'.join(robots))
 
@@ -351,3 +351,10 @@ print('Updated %d pages' % len(done))
 print('Created sitemap.xml, robots.txt, llms.txt, site.webmanifest and 404.html')
 if missing:
     print('MISSING FILES, please add:', ', '.join(missing))
+
+# Rebuild the blog too, so its menu, footer and sitemap entries stay up to date
+if os.path.exists('blog.py'):
+    import sys
+    sys.dont_write_bytecode = True
+    import blog
+    blog.build()

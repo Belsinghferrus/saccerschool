@@ -12,7 +12,7 @@ User-agent: Perplexity-User
 User-agent: DuckAssistBot
 Allow: /
 
-# AI training: pages are open, student event photos are not
+# AI training: pages are open, student photos are not
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
@@ -21,5 +21,6 @@ User-agent: CCBot
 User-agent: meta-externalagent
 Allow: /
 Disallow: /assets/images/events/
+Disallow: /assets/images/blog/
 
 Sitemap: https://saccerschool.org/sitemap.xml
