@@ -54,6 +54,8 @@ PAGES = {
   'Classrooms, smart classes, library, laboratory, transport and other facilities at SACCER Matriculation School, Nagercoil.'),
  'events.html': ('Events | SACCER Matriculation School, Nagercoil',
   'Mangrove planting, science exhibition, Onam and other events at SACCER Matriculation School, Erumbukadu, Nagercoil.'),
+ 'notices.html': ('Notice Board: Exams, Holidays, Circulars | SACCER School',
+  'Latest notices from SACCER Matriculation School, Nagercoil: exam schedules, holidays, circulars and events for parents and students.'),
  'eventsgallery.html': ('Event Photo Gallery | SACCER School, Nagercoil',
   'Photos from events at SACCER Matriculation School, Erumbukadu, Nagercoil.'),
 }
