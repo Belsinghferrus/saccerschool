@@ -21,7 +21,7 @@ var NOTICES = [
 	{
 		date: '2026-12-30',
 		type: 'Admission',
-		title: 'Admissions are open for Pre-KG to Class 10',
+		title: 'Admissions 2027-28 are open for Pre-KG to Class 10',
 		text: 'Registration is generally held in March, April and May. Seats depend on vacancies in each class. Call or WhatsApp +91 90424 73089.',
 		pin: true
 	},

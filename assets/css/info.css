@@ -1,0 +1,56 @@
+/* ---------- Team, coaches, stages, bus route, RTE ---------- */
+.info { padding: 84px 0 90px; background: #fff; color: #33402a; }
+.info.tint { background: #f1f6ec; }
+.info h2 { margin: 0 0 14px; color: #30590c; font-family: Arial, sans-serif; font-size: clamp(27px, 3.2vw, 40px); font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+.info h3 { margin: 0 0 8px; color: #22310f; font-family: Arial, sans-serif; font-size: 23px; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
+.info p { margin: 0; font-size: 18px; line-height: 1.65; }
+.info a:not(.theme-btn) { color: #30590c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.info-lead { max-width: 40em; }
+
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; margin: 34px 0 0; padding: 0; list-style: none; }
+.people li { padding: 24px 0; border-top: 2px solid #cbdcba; }
+.people strong { display: block; color: #22310f; font-family: Arial, sans-serif; font-size: 25px; line-height: 1.3; }
+.people span { display: block; margin-top: 4px; color: #43741b; font-size: 18px; font-weight: 600; }
+
+.coaches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px; margin-top: 42px; }
+.coach-mark { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 22px; border-radius: 50%; background: #30590c; color: #ffc107; font-size: 38px; }
+.coach-mark img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 8px; border-radius: 50%; background: #fff; object-fit: contain; }
+.coach-name { margin-bottom: 6px !important; color: #43741b; font-weight: 700; }
+
+.stages { margin-top: 30px; }
+.stage { display: grid; grid-template-columns: 300px 1fr; gap: 10px 50px; padding: 28px 0; border-top: 2px solid #cbdcba; }
+.stage h3 { margin: 0; color: #30590c; }
+
+.route { margin: 40px 0 34px; padding: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, auto); grid-auto-columns: 1fr; column-gap: 50px; list-style: none; counter-reset: stop; }
+.route li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding-left: 54px; counter-increment: stop; color: #22310f; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.route li::before { content: ''; position: absolute; top: 0; bottom: 0; left: 16px; width: 4px; background: #6eac3a; }
+.route li:first-child::before { top: 50%; }
+.route li:last-child::before { bottom: 50%; }
+.route li::after { content: counter(stop); position: absolute; top: 50%; left: 0; width: 36px; height: 36px; border: 3px solid #6eac3a; border-radius: 50%; background: #fff; color: #30590c; font-size: 15px; font-weight: 700; line-height: 30px; text-align: center; transform: translateY(-50%); }
+.route li.timed::after { border-color: #30590c; background: #30590c; color: #fff; }
+.route time { flex: none; padding: 5px 12px; border-radius: 20px; background: #ffc107; color: #22310f; font-size: 16px; font-weight: 700; white-space: nowrap; }
+
+.rte { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 70px; align-items: center; }
+.rte-dates { padding: 34px 36px; border-radius: 22px; background: #30590c; color: #fff; }
+.rte-dates p { color: #fff; }
+.rte-dates strong { display: block; margin: 6px 0 10px; color: #ffc107; font-family: Arial, sans-serif; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.35; }
+
+@media (max-width: 991px) {
+	.info { padding: 60px 0 64px; }
+	.coaches { grid-template-columns: 1fr; gap: 38px; }
+	.coach { display: grid; grid-template-columns: 92px 1fr; gap: 0 24px; align-items: start; }
+	.coach-mark { margin: 0; }
+	.route { grid-template-rows: repeat(9, auto); }
+	.rte { grid-template-columns: 1fr; }
+	.stage { grid-template-columns: 220px 1fr; gap: 10px 30px; }
+}
+@media (max-width: 640px) {
+	.people, .stage { grid-template-columns: 1fr; }
+	.people li { padding: 18px 0; }
+	.stage { padding: 22px 0; }
+	.route { display: block; margin: 28px 0 26px; }
+	.route li { min-height: 54px; }
+	.coach { grid-template-columns: 68px 1fr; gap: 0 18px; }
+	.coach-mark { width: 68px; height: 68px; font-size: 28px; }
+	.rte-dates { padding: 26px 24px; }
+}
