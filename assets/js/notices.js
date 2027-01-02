@@ -26,23 +26,23 @@ var NOTICES = [
 		pin: true
 	},
 
-	{
-		date: '2027-01-04',
-		type: 'Exam',
-		title: 'Exam timetable for Classes 6 to 10',
-		text: 'Download the timetable and note the reporting time.',
-		file: 'assets/notices/exam-timetable.pdf',
-		until: '2027-01-20'
-	},
+	// {
+	// 	date: '2027-01-04',
+	// 	type: 'Exam',
+	// 	title: 'Exam timetable for Classes 6 to 10',
+	// 	text: 'Download the timetable and note the reporting time.',
+	// 	file: 'assets/notices/exam-timetable.pdf',
+	// 	until: '2027-01-20'
+	// },
 
-	{
-		date: '2027-01-04',
-		type: 'Holiday',
-		title: 'Government Holiday on 10-01-2027',
-		text: 'Government has announced holiday on the January 10th - School will be closed',
-		until: '2027-01-20',
-		pin: true,
-	},
+	// {
+	// 	date: '2027-01-04',
+	// 	type: 'Holiday',
+	// 	title: 'Government Holiday on 10-01-2027',
+	// 	text: 'Government has announced holiday on the January 10th - School will be closed',
+	// 	until: '2027-01-20',
+	// 	pin: true,
+	// },
 
 	/* EXAMPLE: copy this, remove the comment marks, and change it.
 	{
